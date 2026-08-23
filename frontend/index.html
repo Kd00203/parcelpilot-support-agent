@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ParcelPilot Support Console</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="brand">
+      <span class="brand-mark">PP//OPS</span>
+      <span class="brand-name">ParcelPilot</span>
+    </div>
+    <div class="login-sub">AI support console — sign in to a role to continue.</div>
+
+    <div class="field">
+      <label>Session type</label>
+      <div class="role-picker" id="rolePicker">
+        <button class="role-btn active" data-role="customer">Customer</button>
+        <button class="role-btn" data-role="support_agent">Support Agent</button>
+        <button class="role-btn" data-role="manager">Manager</button>
+      </div>
+    </div>
+
+    <div class="field" id="accountField">
+      <label>Account (customer only)</label>
+      <select id="accountSelect"></select>
+    </div>
+
+    <div class="field">
+      <label>Your name</label>
+      <input type="text" id="userNameInput" placeholder="e.g. Priya Mehta" />
+    </div>
+
+    <button class="primary-btn" id="loginBtn">Enter console</button>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="app" id="app">
+  <div class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">PP//OPS</span>
+      <span class="brand-name" style="font-size:16px;">ParcelPilot</span>
+    </div>
+
+    <div class="session-card" id="sessionCard"></div>
+
+    <div class="nav-tab active" data-view="chat">💬 Support chat</div>
+    <div class="nav-tab" data-view="insights" id="insightsTab" style="display:none;">📡 Ops radar</div>
+
+    <div class="tool-legend">
+      <div style="color:var(--text-mid); font-family:var(--mono); font-size:10.5px; text-transform:uppercase;">Authority tiers</div>
+      <div class="legend-item"><span class="dot" style="background:var(--violet)"></span> Signed agreement</div>
+      <div class="legend-item"><span class="dot" style="background:var(--teal)"></span> Current policy / SOP</div>
+      <div class="legend-item"><span class="dot" style="background:var(--text-low)"></span> Product docs</div>
+      <div class="legend-item"><span class="dot" style="background:var(--red)"></span> Deprecated / breached</div>
+    </div>
+    <div class="logout-link" id="logoutLink">Sign out</div>
+  </div>
+
+  <!-- ---- Chat view ---- -->
+  <div class="view active" id="view-chat">
+    <div class="view-header">
+      <div>
+        <h1>Support chat</h1>
+        <div class="sub" id="chatSub">Ask about policies, orders, tickets, or agreements.</div>
+      </div>
+    </div>
+    <div class="example-row" id="exampleRow"></div>
+    <div class="chat-scroll" id="chatScroll"></div>
+    <div class="chat-input-bar">
+      <textarea id="chatInput" placeholder="Type a message… (Shift+Enter for newline)"></textarea>
+      <button class="send-btn" id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <!-- ---- Insights view ---- -->
+  <div class="view" id="view-insights">
+    <div class="view-header">
+      <div>
+        <h1>Ops radar — proactive issue detection</h1>
+        <div class="sub">Open tickets ranked by SLA risk, known-issue matches, and recurrence.</div>
+      </div>
+    </div>
+    <div class="insights-scroll" id="insightsScroll">
+      <div class="empty-state">Loading…</div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

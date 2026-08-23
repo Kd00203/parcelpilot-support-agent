@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: parcelpilot-support
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-4-6
+    healthCheckPath: /api/accounts
